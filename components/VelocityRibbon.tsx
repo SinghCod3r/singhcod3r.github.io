@@ -31,36 +31,55 @@ export default function VelocityRibbon({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
+    let halfWidth = 0;
+    let isVisible = true;
+
+    const measure = () => {
+      if (trackRef.current) {
+        halfWidth = trackRef.current.scrollWidth / 2;
+      }
+    };
+    measure();
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" && trackRef.current
+        ? new ResizeObserver(measure)
+        : null;
+    if (resizeObserver && trackRef.current) {
+      resizeObserver.observe(trackRef.current);
+    }
 
     const handleScroll = () => {
+      if (!isVisible) return;
       const currentScrollY = window.scrollY;
       const delta = currentScrollY - lastScrollYRef.current;
       lastScrollYRef.current = currentScrollY;
 
       // Accelerate proportionally to scroll velocity and flip direction if scrolling backwards
-      const velocity = Math.min(Math.abs(delta) * 0.15, 8);
+      const velocity = Math.min(Math.abs(delta) * 0.12, 6);
       const scrollDir = delta > 0 ? 1 : delta < 0 ? -1 : 1;
 
       targetSpeedRef.current = (1 + velocity) * scrollDir * direction;
     };
 
     const animate = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+
       // Ease speed towards default
       const defaultSpeed = 1 * direction;
       targetSpeedRef.current += (defaultSpeed - targetSpeedRef.current) * 0.04;
       speedRef.current += (targetSpeedRef.current - speedRef.current) * 0.1;
 
-      positionRef.current -= speedRef.current * 1.2;
+      positionRef.current -= speedRef.current * 1.1;
 
-      if (trackRef.current) {
-        // Reset translation when half-track moves
-        const halfWidth = trackRef.current.scrollWidth / 2;
-        if (halfWidth > 0) {
-          if (positionRef.current <= -halfWidth) {
-            positionRef.current += halfWidth;
-          } else if (positionRef.current > 0) {
-            positionRef.current -= halfWidth;
-          }
+      if (trackRef.current && halfWidth > 0) {
+        if (positionRef.current <= -halfWidth) {
+          positionRef.current += halfWidth;
+        } else if (positionRef.current > 0) {
+          positionRef.current -= halfWidth;
         }
         trackRef.current.style.transform = `translate3d(${positionRef.current}px, 0, 0)`;
       }
@@ -68,12 +87,32 @@ export default function VelocityRibbon({
       rafId = requestAnimationFrame(animate);
     };
 
+    const intersectionObserver =
+      typeof IntersectionObserver !== "undefined" && containerRef.current
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = entry.isIntersecting;
+              if (isVisible && !rafId) {
+                lastScrollYRef.current = window.scrollY;
+                rafId = requestAnimationFrame(animate);
+              }
+            },
+            { rootMargin: "100px 0px" }
+          )
+        : null;
+
+    if (intersectionObserver && containerRef.current) {
+      intersectionObserver.observe(containerRef.current);
+    }
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     rafId = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
     };
   }, [direction]);
 

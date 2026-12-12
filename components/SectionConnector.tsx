@@ -47,7 +47,12 @@ export function KineticSideConduit({
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
+    // KineticSideConduit is hidden below 2xl (1536px); avoid running scroll handlers on mobile/laptop
+    if (typeof window === "undefined" || window.innerWidth < 1536) return;
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
       const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? scrollY / docHeight : 0;
@@ -66,9 +71,18 @@ export function KineticSideConduit({
       }
     };
 
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [sections]);
 
   return (

@@ -64,6 +64,9 @@ export default function Home() {
       gsap.ticker.add(ticker);
     }
 
+    // Prevent mobile address bar show/hide from triggering ScrollTrigger jumps
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     // GSAP default lag smoothing to absorb frame jitter gracefully
     gsap.ticker.lagSmoothing(500, 33);
 
@@ -97,25 +100,28 @@ export default function Home() {
       }
     );
 
-    // Bidirectional GSAP ScrollTrigger reveals on sections
-    const reveals = gsap.utils.toArray<HTMLElement>(".reveal-element");
-    reveals.forEach((el) => {
-      gsap.fromTo(
-        el,
-        { y: 35, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            toggleActions: "play reverse play reverse",
-          },
-        }
-      );
-    });
+    // Smooth one-shot GSAP ScrollTrigger reveals on sections (no reverse-jitter on mobile)
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReducedMotion) {
+      gsap.set(".reveal-element", { opacity: 0, y: 20 });
+      ScrollTrigger.batch(".reveal-element", {
+        start: "top 92%",
+        once: true,
+        onEnter: (els) =>
+          gsap.fromTo(
+            els,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              ease: "power2.out",
+              stagger: 0.06,
+              overwrite: true,
+            }
+          ),
+      });
+    }
 
     return () => {
       if (ticker) gsap.ticker.remove(ticker);
@@ -125,7 +131,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative min-h-screen w-full bg-[#07080a] text-[#f0f0e9] overflow-x-hidden selection:bg-[#d8ff58] selection:text-[#0c0d0e]">
+    <main className="relative min-h-screen w-full bg-[#07080a] text-[#f0f0e9] overflow-x-clip selection:bg-[#d8ff58] selection:text-[#0c0d0e]">
       {/* 1. Apple 'Hello'-style Calligraphic Intro Loader */}
       <IntroLoader onComplete={() => setIntroDone(true)} />
 
