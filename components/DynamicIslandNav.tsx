@@ -197,15 +197,13 @@ export default function DynamicIslandNav({ visible = true }: { visible?: boolean
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                 priority
               />
-              <span className="absolute bottom-0 right-0 w-1.5 h-1.5 rounded-full bg-[#d8ff58] ring-1 ring-black" />
             </div>
 
             {/* Vertical Rolling Section Name */}
             <RollingSectionText activeLabel={currentSection.label} />
 
-            {/* Active Beacon / Expand Indicator */}
-            <div className="flex items-center gap-1 pl-0.5 text-[#989c99] group-hover:text-[#d8ff58] transition-colors">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#d8ff58] shadow-[0_0_6px_#d8ff58] animate-pulse" />
+            {/* Expand Indicator */}
+            <div className="flex items-center pl-0.5 text-[#989c99] group-hover:text-[#d8ff58] transition-colors">
               <ChevronDown className="w-3 h-3 transition-transform duration-200 group-hover:translate-y-0.5" />
             </div>
           </div>
@@ -228,7 +226,6 @@ export default function DynamicIslandNav({ visible = true }: { visible?: boolean
                     sizes="48px"
                     className="object-cover"
                   />
-                  <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-[#d8ff58] ring-1.5 ring-black" />
                 </div>
                 <div className="flex flex-col">
                   <span className="text-sm font-display font-bold text-white tracking-wide">
@@ -278,9 +275,6 @@ export default function DynamicIslandNav({ visible = true }: { visible?: boolean
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#d8ff58] shadow-[0_0_6px_#d8ff58] animate-pulse" />
-                      )}
                       <span className="text-xs text-white/30 group-hover/item:text-white/80 transition-transform duration-200 group-hover/item:translate-x-0.5">
                         →
                       </span>

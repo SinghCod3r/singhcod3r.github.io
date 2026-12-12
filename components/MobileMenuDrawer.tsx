@@ -81,9 +81,8 @@ export default function MobileMenuDrawer() {
       >
         {/* Top Status Badge */}
         <div className="flex items-center justify-between pb-6 border-b border-white/10">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#989c99]">
-            <span className="w-2 h-2 rounded-full bg-[#d8ff58] animate-pulse" />
-            <span className="text-white/90">AVAILABLE FOR ROLES</span>
+          <div className="text-xs font-mono text-white/90">
+            AVAILABLE FOR ROLES
           </div>
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#989c99]">
             Navigation

@@ -21,29 +21,12 @@ export function SectionDividerConnector({
         }}
       />
 
-      {/* Central kinetic pulse node */}
-      <div className="relative z-10 flex items-center gap-4 px-6 py-2 rounded-full border border-white/10 bg-[#0c0d0e]/80 backdrop-blur-md text-[11px] font-mono tracking-widest text-[#989c99]">
+      {/* Central minimal transition pill */}
+      <div className="relative z-10 flex items-center gap-3 px-5 py-1.5 rounded-full border border-white/10 bg-[#0c0d0e]/80 backdrop-blur-md text-[11px] font-mono tracking-widest text-[#989c99]">
         {fromLabel && <span className="opacity-70">{fromLabel}</span>}
-        <div className="relative flex items-center justify-center w-3 h-3">
-          <span
-            className="absolute w-2 h-2 rounded-full animate-ping opacity-75"
-            style={{ backgroundColor: color }}
-          />
-          <span
-            className="w-1.5 h-1.5 rounded-full"
-            style={{ backgroundColor: color }}
-          />
-        </div>
+        <span style={{ color }} className="opacity-80">→</span>
         {toLabel && <span className="text-[#f0f0e9] font-medium">{toLabel}</span>}
       </div>
-
-      {/* Travelling light pulse particle */}
-      <div
-        className="absolute top-1/2 -translate-y-1/2 w-32 h-[2px] blur-[1px] animate-pulse"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${color}, transparent)`,
-        }}
-      />
     </div>
   );
 }
@@ -113,10 +96,10 @@ export function KineticSideConduit({
               className="group flex items-center gap-3 transition-transform duration-200"
             >
               <span
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                className={`h-[2px] rounded-full transition-all duration-300 ${
                   isActive
-                    ? "bg-[#d8ff58] ring-4 ring-[#d8ff58]/20 scale-125"
-                    : "bg-white/30 group-hover:bg-white/70"
+                    ? "w-4 bg-[#d8ff58]"
+                    : "w-2 bg-white/30 group-hover:bg-white/70"
                 }`}
               />
               <span

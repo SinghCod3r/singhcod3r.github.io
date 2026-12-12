@@ -194,7 +194,6 @@ export default function IntroLoader({ onComplete }: { onComplete?: () => void })
         {/* Minimal Subtitle */}
         <div className="flex items-center gap-3 text-xs tracking-[0.28em] uppercase text-[#989c99] font-mono animate-fadeIn">
           <span>Ayush Singh</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d8ff58] shadow-[0_0_8px_#d8ff58]" />
         </div>
       </div>
 

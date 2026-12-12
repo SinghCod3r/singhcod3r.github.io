@@ -99,8 +99,7 @@ export default function ContactCard() {
     <div ref={rootRef} className="w-full">
       {/* Top: Status Pill + Monumental Editorial Headline */}
       <div data-contact-reveal className="pb-8 sm:pb-12">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#d8ff58]/30 bg-[#d8ff58]/10 px-3 py-1 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#d8ff58] mb-5 sm:mb-6">
-          <span className="h-2 w-2 rounded-full bg-[#d8ff58] animate-pulse" />
+        <div className="inline-flex items-center rounded-full border border-[#d8ff58]/30 bg-[#d8ff58]/10 px-3 py-1 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#d8ff58] mb-5 sm:mb-6">
           Open for New Roles &amp; Projects
         </div>
 

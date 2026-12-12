@@ -160,15 +160,8 @@ export default function BlogView({ initialPosts, isLiveRss }: BlogViewProps) {
 
           {/* Center: Live RSS Feed Status Badge */}
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-black/60 text-[11px] font-mono text-[#989c99]">
-            <span
-              className={`w-2 h-2 rounded-full ${
-                isLiveRss
-                  ? "bg-[#d8ff58] shadow-[0_0_8px_#d8ff58] animate-pulse"
-                  : "bg-[#7ff3da]"
-              }`}
-            />
             <span className="hidden min-[420px]:inline text-[#f0f0e9] font-medium">
-              Medium RSS
+              {isLiveRss ? "Medium RSS" : "Medium"}
             </span>
             <span className="text-white/20 hidden min-[420px]:inline">•</span>
             <a

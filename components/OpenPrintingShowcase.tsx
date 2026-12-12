@@ -79,8 +79,7 @@ export default function OpenPrintingShowcase() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d8ff58]/30 bg-[#d8ff58]/5 text-[#d8ff58] text-[11px] font-mono uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#d8ff58] animate-pulse" />
+            <div className="inline-flex items-center px-3 py-1 rounded-full border border-[#d8ff58]/30 bg-[#d8ff58]/5 text-[#d8ff58] text-[11px] font-mono uppercase tracking-widest mb-4">
               The Linux Foundation
             </div>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-medium tracking-tight text-[#f0f0e9]">
@@ -165,7 +164,6 @@ export default function OpenPrintingShowcase() {
                 >
                   {isSimulating ? (
                     <>
-                      <span className="w-2 h-2 rounded-full bg-[#d8ff58] animate-ping" />
                       Tracing Step {Math.min(currentStep + 1, 4)}/4...
                     </>
                   ) : (
@@ -224,8 +222,7 @@ export default function OpenPrintingShowcase() {
               {/* Live Status Telemetry Log */}
               <div className="mt-8 rounded-2xl border border-white/10 bg-black/50 p-5 font-mono text-xs flex flex-col gap-2">
                 <div className="flex items-center justify-between text-[#989c99] border-b border-white/10 pb-2">
-                  <span className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#d8ff58] animate-pulse" />
+                  <span>
                     DAEMON STATUS: {isSimulating ? "PROCESSING KERNEL SIGNALS" : "ONLINE / AWAITING EVENT"}
                   </span>
                   <span>GTK MAIN LOOP: 60.0 FPS</span>
