@@ -10,11 +10,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://singhcod3r.github.io"),
   title: {
-    default: "Ayush Singh (SinghCod3r) — Linux Systems Engineer & Full-Stack Developer",
+    default: "Ayush Singh (SinghCod3r) — Open Source & Linux Systems Engineer",
     template: "%s | Ayush Singh (SinghCod3r)",
   },
   description:
-    "Official portfolio of Ayush Singh (SinghCod3r) — Linux systems engineer, OpenPrinting / The Linux Foundation contributor, compiler creator, and full-stack developer specializing in CUPS, Python developer tooling, and modern web applications.",
+    "Official site of Er. Ayush Singh (SinghCod3r) — Linux systems engineer, OpenPrinting & The Linux Foundation contributor, GSoC alumnus, and full-stack developer from SRMCEM, Lucknow. Explore Projects, Engineering Blog, and Medium stories.",
   alternates: {
     canonical: "/",
     types: {
@@ -40,7 +40,16 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Ayush Singh",
+    "ayush singh",
+    "Er. Ayush Singh",
+    "er. ayush singh",
     "SinghCod3r",
+    "singhcod3r",
+    "Ayush Singh Open Source",
+    "Ayush Singh SRMCEM",
+    "Ayush Singh Ramswaroop",
+    "SRMCEM Lucknow",
+    "Shri Ramswaroop Memorial College of Engineering and Management",
     "Linux Systems Engineer",
     "OpenPrinting",
     "The Linux Foundation",
@@ -53,7 +62,6 @@ export const metadata: Metadata = {
     "AuraAI",
     "Full Stack Web Developer",
     "Next.js Developer",
-    "System Software",
   ],
   authors: [{ name: "Ayush Singh", url: "https://github.com/SinghCod3r" }],
   creator: "Ayush Singh (SinghCod3r)",
@@ -62,10 +70,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://singhcod3r.github.io",
-    siteName: "Ayush Singh (SinghCod3r) Portfolio",
-    title: "Ayush Singh (SinghCod3r) — Linux Systems Engineer & Full-Stack Developer",
+    siteName: "Ayush Singh · SinghCod3r",
+    title: "Ayush Singh (SinghCod3r) — Open Source & Linux Systems Engineer",
     description:
-      "Open source maintainer (The Linux Foundation / OpenPrinting), Python systems builder, and full-stack developer. Explore high-performance tools, compilers, and projects.",
+      "Official site of Er. Ayush Singh (SinghCod3r). Open-source maintainer at The Linux Foundation / OpenPrinting, Python systems builder, and full-stack developer from SRMCEM, Lucknow.",
     images: [
       {
         url: "https://singhcod3r.github.io/hero_collage_desktop.webp",
@@ -96,29 +104,62 @@ const jsonLdSchema = {
       "@type": "Person",
       "@id": "https://singhcod3r.github.io/#person",
       name: "Ayush Singh",
-      alternateName: ["SinghCod3r", "Ayush", "singhcod3r"],
+      honorificPrefix: "Er.",
+      alternateName: [
+        "SinghCod3r",
+        "singhcod3r",
+        "Er. Ayush Singh",
+        "er. ayush singh",
+        "ayush singh",
+        "Ayush Singh Open Source",
+        "Ayush Singh SRMCEM",
+        "Ayush Singh Ramswaroop",
+      ],
       url: "https://singhcod3r.github.io",
-      image: "https://singhcod3r.github.io/my_image.webp",
-      jobTitle: "Software Developer & Linux Systems Contributor",
+      image: {
+        "@type": "ImageObject",
+        url: "https://singhcod3r.github.io/my_image.webp",
+        width: 800,
+        height: 800,
+      },
+      jobTitle: "Open Source Engineer & Full-Stack Developer",
       description:
-        "Software developer, open-source maintainer, and Linux systems engineer specializing in CUPS printing architecture, Python developer tooling, and modern web applications.",
+        "Er. Ayush Singh (SinghCod3r) is an open-source contributor at The Linux Foundation / OpenPrinting, GSoC alumnus, and software engineer from SRMCEM (Shri Ramswaroop Memorial College of Engineering and Management), Lucknow.",
+      homeLocation: {
+        "@type": "Place",
+        name: "Lucknow, Uttar Pradesh, India",
+      },
       worksFor: {
         "@type": "Organization",
         name: "OpenPrinting / The Linux Foundation",
         url: "https://openprinting.github.io",
       },
-      alumniOf: {
-        "@type": "EducationalOrganization",
-        name: "Google Summer of Code (GSoC)",
-        url: "https://summerofcode.withgoogle.com",
-      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Shri Ramswaroop Memorial College of Engineering and Management",
+          alternateName: ["SRMCEM", "SRMCEM Lucknow", "Ramswaroop"],
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lucknow",
+            addressRegion: "UP",
+            addressCountry: "IN",
+          },
+        },
+        {
+          "@type": "EducationalOrganization",
+          name: "Google Summer of Code (GSoC)",
+          url: "https://summerofcode.withgoogle.com",
+        },
+      ],
       sameAs: [
         "https://github.com/SinghCod3r",
         "https://singhcod3r.medium.com/",
-        "https://www.linkedin.com/in/ayush-singh-cod3r/",
+        "https://www.linkedin.com/in/singhcod3r/",
         "https://x.com/SinghCod3r",
       ],
       knowsAbout: [
+        "Open Source Software",
         "Linux Systems Programming",
         "OpenPrinting Architecture",
         "CUPS (Common UNIX Printing System)",
@@ -136,9 +177,10 @@ const jsonLdSchema = {
       "@type": "WebSite",
       "@id": "https://singhcod3r.github.io/#website",
       url: "https://singhcod3r.github.io",
-      name: "Ayush Singh (SinghCod3r) Portfolio",
+      name: "Ayush Singh",
+      alternateName: ["SinghCod3r", "Ayush Singh — SinghCod3r", "Er. Ayush Singh"],
       description:
-        "Official portfolio and technical engineering dispatches of Ayush Singh (SinghCod3r).",
+        "Official portfolio, projects, and technical blog of Er. Ayush Singh (SinghCod3r).",
       publisher: {
         "@id": "https://singhcod3r.github.io/#person",
       },
@@ -148,10 +190,44 @@ const jsonLdSchema = {
       "@type": "ProfilePage",
       "@id": "https://singhcod3r.github.io/#profilepage",
       url: "https://singhcod3r.github.io",
-      name: "Ayush Singh (SinghCod3r) Profile",
+      name: "Ayush Singh (SinghCod3r) — Open Source & Systems Engineer",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: "https://singhcod3r.github.io/hero_collage_desktop.webp",
+        width: 1200,
+        height: 630,
+      },
       mainEntity: {
         "@id": "https://singhcod3r.github.io/#person",
       },
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://singhcod3r.github.io/#sitenav",
+      name: "Primary Navigation",
+      itemListElement: [
+        {
+          "@type": "SiteNavigationElement",
+          position: 1,
+          name: "Projects",
+          description: "Open-source systems, Linux printing tools, compilers, and web apps.",
+          url: "https://singhcod3r.github.io/projects/",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 2,
+          name: "Blog",
+          description: "Technical engineering blog and GSoC dispatches.",
+          url: "https://singhcod3r.github.io/blog/",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 3,
+          name: "Medium",
+          description: "Engineering notes and stories from Medium.",
+          url: "https://singhcod3r.github.io/medium-blog/",
+        },
+      ],
     },
   ],
 };

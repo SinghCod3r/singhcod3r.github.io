@@ -16,13 +16,13 @@ import ProjectCard, { ProjectData } from "@/components/ProjectCard";
 import VelocityRibbon from "@/components/VelocityRibbon";
 import PortraitCard from "@/components/PortraitCard";
 import TechStackGrid from "@/components/TechStackGrid";
+import TalksSection from "@/components/TalksSection";
 import ContactCard from "@/components/ContactCard";
 import KineticFooter from "@/components/KineticFooter";
 import HeroLanding from "@/components/HeroLanding";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
 import DynamicIslandNav from "@/components/DynamicIslandNav";
 import MobileMenuDrawer from "@/components/MobileMenuDrawer";
-import { TerminalPromptIcon } from "@/components/Icons";
 import { PROJECTS } from "@/lib/projects";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -140,16 +140,11 @@ export default function Home() {
         <div className="max-w-[1720px] mx-auto px-6 sm:px-12 lg:px-16 2xl:px-20 h-16 sm:h-20 flex items-center justify-between">
           <a
             href="#hero"
-            className="group pointer-events-auto flex items-center gap-2 sm:gap-2.5 text-base sm:text-lg font-display font-bold tracking-tight text-[#f0f0e9]"
+            className="group pointer-events-auto flex items-baseline text-base sm:text-lg font-display font-bold tracking-tight text-[#f0f0e9]"
             aria-label="SinghCod3r Home"
           >
-            <div className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg border border-white/10 bg-white/[0.04] text-[#d8ff58]">
-              <TerminalPromptIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="flex items-baseline">
-              <span className="text-white">Singh</span>
-              <span className="text-[#d8ff58] ml-1">Cod3r</span>
-            </div>
+            <span className="text-white">Singh</span>
+            <span className="text-[#d8ff58]">Cod3r</span>
           </a>
 
           {/* Center space reserved for the Floating Dynamic Island */}
@@ -313,73 +308,7 @@ export default function Home() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-          <div className="reveal-element group rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121316]/60 hover:bg-[#121316]/90 backdrop-blur-[30px] p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[#ff806d]/40 min-h-0 sm:min-h-[340px]">
-            <div>
-              <div className="flex items-center justify-between mb-4 sm:mb-6 text-xs font-mono">
-                <span className="text-[#ff806d] px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#ff806d]/10 border border-[#ff806d]/30 text-[11px] sm:text-xs">
-                  Keynote Speaker
-                </span>
-                <span className="text-[#989c99]">IIIT Allahabad</span>
-              </div>
-              <h3 className="text-lg sm:text-2xl font-display font-semibold text-[#f0f0e9] group-hover:text-white transition-colors mb-2 sm:mb-3">
-                AI Overload: Using AI Wisely in Pull Requests
-              </h3>
-              <p className="text-xs sm:text-sm text-[#989c99] leading-relaxed font-light">
-                Delivered at OOSC 4.0. Shared practical ways developers can use AI assistants responsibly without flooding open-source projects with messy code.
-              </p>
-            </div>
-            <div className="pt-4 sm:pt-6 mt-4 border-t border-white/10 text-xs font-mono text-[#989c99] flex justify-between items-center">
-              <span>Aug 2026</span>
-              <span className="text-[#ff806d]"><a href="https://www.youtube.com/watch?v=kZUEEeU0vt4&t=19800s" target="_blank" rel="noreferrer">↗</a></span>
-            </div>
-          </div>
-
-          <div className="reveal-element group rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121316]/60 hover:bg-[#121316]/90 backdrop-blur-[30px] p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[#d8ff58]/40 min-h-0 sm:min-h-[340px]">
-            <div>
-              <div className="flex items-center justify-between mb-4 sm:mb-6 text-xs font-mono">
-                <span className="text-[#d8ff58] px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#d8ff58]/10 border border-[#d8ff58]/30 text-[11px] sm:text-xs">
-                  Speaker &amp; Award
-                </span>
-                <span className="text-[#989c99]">IIT Kanpur</span>
-              </div>
-              <h3 className="text-lg sm:text-2xl font-display font-semibold text-[#f0f0e9] group-hover:text-white transition-colors mb-2 sm:mb-3">
-                Speaker at OOSC 3.0 &amp; Hacktoberfest Winner
-              </h3>
-              <p className="text-xs sm:text-sm text-[#989c99] leading-relaxed font-light">
-                Awarded Super Contributor by The Linux Foundation (LFC102) for fixing system bugs and improving printer tools across Linux distributions.
-              </p>
-            </div>
-            <div className="pt-4 sm:pt-6 mt-4 border-t border-white/10 text-xs font-mono text-[#989c99] flex justify-between items-center">
-              <span>The Linux Foundation</span>
-              <span className="text-[#d8ff58]">↗</span>
-            </div>
-          </div>
-
-          <Link
-            href="/medium-blog"
-            className="reveal-element group rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121316]/60 hover:bg-[#121316]/90 backdrop-blur-[30px] p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[#a786ff]/40 min-h-0 sm:min-h-[340px]"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-4 sm:mb-6 text-xs font-mono">
-                <span className="text-[#a786ff] px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#a786ff]/10 border border-[#a786ff]/30 text-[11px] sm:text-xs">
-                  Technical Blog
-                </span>
-                <span className="text-[#989c99]">5 Stories</span>
-              </div>
-              <h3 className="text-lg sm:text-2xl font-display font-semibold text-[#f0f0e9] group-hover:text-[#a786ff] transition-colors mb-2 sm:mb-3">
-                Engineering Notes on Medium
-              </h3>
-              <p className="text-xs sm:text-sm text-[#989c99] leading-relaxed font-light">
-                Articles on autonomous AI agent containment, Linux desktop freezes, GSoC reflections, and upstream OpenPrinting contributions.
-              </p>
-            </div>
-            <div className="pt-4 sm:pt-6 mt-4 border-t border-white/10 text-xs font-mono text-[#989c99] flex justify-between items-center">
-              <span>Read on /medium-blog</span>
-              <span className="text-[#a786ff]">→</span>
-            </div>
-          </Link>
-        </div>
+        <TalksSection />
       </section>
 
       <SectionDividerConnector fromLabel="SPEAKING" toLabel="TECH STACK" color="#7ff3da" />
