@@ -44,11 +44,11 @@ function RollingSectionText({ activeLabel }: { activeLabel: string }) {
   }, [activeLabel, currentText]);
 
   return (
-    <div className="relative h-4.5 overflow-hidden flex items-center justify-center min-w-[76px] sm:min-w-[90px] select-none">
+    <div className="relative h-4.5 md:h-5 overflow-hidden flex items-center justify-center min-w-[76px] sm:min-w-[90px] md:min-w-[120px] lg:min-w-[140px] select-none">
       {/* Old word rolling upward and fading out */}
       {isRolling && prevText && (
         <span
-          className="absolute inset-0 flex items-center justify-center font-mono text-[11px] sm:text-xs font-bold tracking-wider text-[#989c99] uppercase transition-all duration-380 ease-[cubic-bezier(0.16,1,0.3,1)] transform -translate-y-full opacity-0"
+          className="absolute inset-0 flex items-center justify-center font-mono text-[11px] sm:text-xs md:text-[13px] font-bold tracking-wider md:tracking-[0.14em] text-[#989c99] uppercase transition-all duration-380 ease-[cubic-bezier(0.16,1,0.3,1)] transform -translate-y-full opacity-0"
         >
           {prevText}
         </span>
@@ -60,7 +60,7 @@ function RollingSectionText({ activeLabel }: { activeLabel: string }) {
           transform: isRolling ? "translateY(0)" : "translateY(0)",
           opacity: 1,
         }}
-        className={`inline-flex items-center justify-center font-mono text-[11px] sm:text-xs font-bold tracking-wider text-white uppercase transition-all duration-380 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`inline-flex items-center justify-center font-mono text-[11px] sm:text-xs md:text-[13px] font-bold tracking-wider md:tracking-[0.14em] text-white uppercase transition-all duration-380 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isRolling ? "animate-roll-in" : ""
         }`}
       >
@@ -180,7 +180,7 @@ export default function DynamicIslandNav({ visible = true }: { visible?: boolean
           /* =============================================================== */
           <div
             onClick={() => setIsExpanded(true)}
-            className="group relative flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#08090c]/92 hover:bg-[#0c0d12] backdrop-blur-2xl border border-white/15 hover:border-[#d8ff58]/40 shadow-[0_12px_36px_rgba(0,0,0,0.85)] cursor-pointer transition-all duration-300 active:scale-95"
+            className="group relative flex items-center gap-2 md:gap-3.5 px-2.5 sm:px-3 md:px-4 lg:px-5 py-1.5 md:py-2 rounded-full bg-[#08090c]/92 hover:bg-[#0c0d12] backdrop-blur-2xl border border-white/15 hover:border-[#d8ff58]/40 shadow-[0_12px_36px_rgba(0,0,0,0.85)] cursor-pointer transition-all duration-300 active:scale-95"
             role="button"
             aria-label="Open Dynamic Island navigation"
           >
@@ -188,12 +188,12 @@ export default function DynamicIslandNav({ visible = true }: { visible?: boolean
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
             {/* Circular Profile Avatar (Interactive trigger) */}
-            <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden border border-white/25 group-hover:border-[#d8ff58] transition-colors shrink-0">
+            <div className="relative w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full overflow-hidden border border-white/25 group-hover:border-[#d8ff58] transition-colors shrink-0">
               <Image
                 src="/avatar_dynamic_island.webp"
                 alt="Ayush Singh"
                 fill
-                sizes="28px"
+                sizes="32px"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                 priority
               />
@@ -203,15 +203,15 @@ export default function DynamicIslandNav({ visible = true }: { visible?: boolean
             <RollingSectionText activeLabel={currentSection.label} />
 
             {/* Expand Indicator */}
-            <div className="flex items-center pl-0.5 text-[#989c99] group-hover:text-[#d8ff58] transition-colors">
-              <ChevronDown className="w-3 h-3 transition-transform duration-200 group-hover:translate-y-0.5" />
+            <div className="flex items-center pl-0.5 md:pl-1 text-[#989c99] group-hover:text-[#d8ff58] transition-colors">
+              <ChevronDown className="w-3 h-3 md:w-3.5 md:h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
             </div>
           </div>
         ) : (
           /* =============================================================== */
           /* EXPANDED DYNAMIC ISLAND STATE                                   */
           /* =============================================================== */
-          <div className="w-[92vw] max-w-[340px] sm:max-w-[380px] rounded-3xl bg-[#090a0e]/95 backdrop-blur-3xl border border-white/15 shadow-[0_24px_64px_rgba(0,0,0,0.9)] p-4 sm:p-5 flex flex-col gap-3.5 animate-island-expand">
+          <div className="w-[92vw] max-w-[340px] sm:max-w-[380px] md:max-w-[430px] rounded-3xl bg-[#090a0e]/95 backdrop-blur-3xl border border-white/15 shadow-[0_24px_64px_rgba(0,0,0,0.9)] p-4 sm:p-5 md:p-6 flex flex-col gap-3.5 md:gap-4 animate-island-expand">
             {/* Specular Top Sheen */}
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-3xl bg-gradient-to-r from-transparent via-[#d8ff58]/60 to-transparent" />
 
