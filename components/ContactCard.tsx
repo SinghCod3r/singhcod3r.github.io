@@ -97,16 +97,16 @@ export default function ContactCard() {
 
   return (
     <div ref={rootRef} className="w-full">
-      {/* Top: Status Pill + Monumental Editorial Headline */}
+      {/* Top: Clean Eyebrow + Editorial Headline */}
       <div data-contact-reveal className="pb-8 sm:pb-12">
-        <div className="inline-flex items-center rounded-full border border-[#d8ff58]/30 bg-[#d8ff58]/10 px-3 py-1 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#d8ff58] mb-5 sm:mb-6">
-          Open for New Roles &amp; Projects
-        </div>
+        <span className="text-xs font-mono uppercase tracking-widest text-[#d8ff58] mb-3 block">
+          Contact
+        </span>
 
-        <h3 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight text-[#f0f0e9] leading-[1.04]">
+        <h3 className="font-display text-[1.65rem] min-[380px]:text-3xl sm:text-6xl lg:text-7xl font-medium tracking-tight text-[#f0f0e9] leading-[1.08] sm:leading-[1.04]">
           Let&apos;s build something{" "}
           <span className="font-serif italic text-[#d8ff58] block sm:inline">
-            great together.
+            great together
           </span>
         </h3>
       </div>

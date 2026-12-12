@@ -10,6 +10,65 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+const HERO_ROLES = [
+  "OPEN-SOURCE DEVELOPER",
+  "LINUX SYSTEMS ENGINEER",
+  "PYTHON TOOLING BUILDER",
+  "FULL-STACK DEVELOPER",
+  "OPENPRINTING MAINTAINER",
+];
+
+function TypingRole() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayed, setDisplayed] = useState(HERO_ROLES[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setDisplayed(HERO_ROLES[0]);
+      return;
+    }
+
+    const current = HERO_ROLES[roleIndex];
+    let timeout: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && displayed === current) {
+      timeout = setTimeout(() => setIsDeleting(true), 2000);
+    } else if (isDeleting && displayed === "") {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
+      }, 280);
+    } else if (isDeleting) {
+      timeout = setTimeout(() => {
+        setDisplayed((prev) => prev.slice(0, -1));
+      }, 32);
+    } else {
+      timeout = setTimeout(() => {
+        setDisplayed(current.slice(0, displayed.length + 1));
+      }, 58);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayed, isDeleting, roleIndex]);
+
+  return (
+    <p
+      className="min-h-[1.4em] inline-flex items-center justify-center text-[11px] sm:text-xs font-mono text-[#F2F2EE]/90 tracking-[0.25em] uppercase mb-1.5 font-medium cursor-text select-text"
+      aria-live="polite"
+    >
+      <span>{displayed}</span>
+      <span
+        aria-hidden="true"
+        className="ml-1 inline-block h-[1.15em] w-[2px] bg-[#d8ff58] animate-[pulse_0.9s_steps(2,start)_infinite]"
+      />
+    </p>
+  );
+}
+
 /* ========================================================================= */
 /* CINEMATIC MINIMAL EDITORIAL HERO                                          */
 /* Atmospheric dark photograph as background element                         */
@@ -161,9 +220,7 @@ export default function HeroLanding() {
 
         {/* 4. REFINED EDITORIAL SUBTITLE & COPY */}
         <div className="hero-editorial-fade mt-5 sm:mt-7 flex flex-col items-center max-w-lg mx-auto px-4">
-          <p className="text-[11px] sm:text-xs font-mono text-[#F2F2EE]/85 tracking-[0.25em] uppercase mb-1.5 font-medium">
-            OPEN-SOURCE DEVELOPER
-          </p>
+          <TypingRole />
           <p className="text-xs sm:text-sm text-[#8c908d] leading-relaxed font-light">
             Building tools, fixing printers, improving Linux.
           </p>
